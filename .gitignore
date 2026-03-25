@@ -1,0 +1,34 @@
+# Git ignore file — keeps large binary files out of the repo
+
+# Model files (too large for GitHub)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+
+# Downloaded model folders
+hf_model/
+llama.cpp/
+
+# Training data (proprietary)
+*.jsonl
+proposals/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit tokens
+*.env
+secrets.py
