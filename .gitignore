@@ -1,6 +1,4 @@
-# Git ignore file — keeps large binary files out of the repo
-
-# Model files (too large for GitHub)
+﻿# Model files (too large for GitHub)
 *.gguf
 *.safetensors
 *.bin
@@ -9,10 +7,13 @@
 # Downloaded model folders
 hf_model/
 llama.cpp/
+models/
 
 # Training data (proprietary)
 *.jsonl
 proposals/
+extracted_json/
+extracted_json_v2/
 
 # Python
 __pycache__/
@@ -29,6 +30,15 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Secrets — never commit tokens
+# Secrets
 *.env
 secrets.py
+hf_token.txt
+
+# RAG document content (proprietary)
+rag/product_knowledge/*.docx
+rag/product_knowledge/*.pdf
+rag/writing_guides/*.docx
+
+# Training zip archives (too large)
+*.zip
