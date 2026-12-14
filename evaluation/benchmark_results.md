@@ -1,6 +1,6 @@
-﻿# RAG Restriction Level Benchmark Results
+# RAG Restriction Level Benchmark Results
 
-## CBT/EdTech — Covenant University + ICAN (4 restriction levels)
+## CBT/EdTech (4 restriction levels)
 
 | Metric | High 0.75 | Medium 0.5 | Low 0.25 | No Restriction |
 |--------|-----------|------------|----------|----------------|
@@ -16,9 +16,9 @@
 | RAG source usage | 2/5 | 4/5 | 4/5 | 4/5 |
 | **Total** | **38/50** | **34/50** | **36/50** | **46/50** |
 
-**CBT Verdict:** No restriction wins (46/50)
+The highest recorded CBT score was 46/50 without restriction. The low column adds to 38/50. See the [score check](evidence.md#retrieval-benchmark) for the discrepancy with the original 36/50.
 
-## ERP/HRM — Dangote Cement + Anambra State (4 restriction levels)
+## ERP/HRM (4 restriction levels)
 
 | Metric | High 0.75 | Medium 0.5 | Low 0.25 | No Restriction |
 |--------|-----------|------------|----------|----------------|
@@ -27,9 +27,9 @@
 | **Combined** | **45/80** | **66/80** | **50/80** | **60/80** |
 
 **ERP/HRM Verdict:** Medium 0.5 wins (66/80)
-High 0.75 catastrophically failed Anambra prompt — zero references, 400 words only.
+At 0.75 the HRM response contained 400 words and no references.
 
-## Final Recommended Configuration
+## Historical recommendations
 
 | Workspace | Similarity Threshold | Restriction |
 |-----------|---------------------|-------------|
@@ -38,9 +38,10 @@ High 0.75 catastrophically failed Anambra prompt — zero references, 400 words 
 | WS3 ERP | Medium 0.50 | Medium |
 | WS4 Infra/Security | Medium 0.50 | Medium |
 
-## Key Findings
-- High 0.75 threshold is unreliable — produces zero RAG references for complex prompts
-- Low 0.25 invents fake client testimonials and fabricated quotes — dangerous for presales
-- Medium 0.50 provides best RAG grounding across all workspace types
-- No restriction produces longest output for CBT but underprices Commercial Framework in ERP
-- NDPC consistently misidentified — add full name on first mention in all system prompts
+## Reported limitations
+
+- High restriction produced an HRM response without references.
+- Low restriction produced fabricated testimonials and quotations.
+- Medium restriction led ERP/HRM. The scores do not establish a single best setting across all four workspaces.
+- Unrestricted retrieval produced the longest CBT response and underpriced the ERP commercial section.
+- The benchmark recorded repeated confusion over a regulatory acronym.

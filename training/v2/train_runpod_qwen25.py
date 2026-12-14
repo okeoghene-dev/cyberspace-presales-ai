@@ -1,16 +1,16 @@
-﻿"""
+"""
 Cyberspace Presales AI - Qwen 2.5 7B Training Script (v2)
 RunPod A100-SXM4-80GB | PyTorch 2.4.0+cu121 | Unsloth 2024.11.9
 
-Template bleed fix applied:
-- ChatML chat format (system/user/assistant messages)
+Changes evaluated together in v2:
+- ChatML format (system/user/assistant messages)
 - train_on_responses_only with Qwen ChatML markers
 - Category-specific system prompts as style switches
 - Natural language metadata in user messages
 
-Dataset: JupiterJil/cyberspace-proposals-dataset
-File: proposals_dataset_v2_augmented.jsonl (93 records)
-Final loss: 1.4795 | Training time: 4.9 min on A100
+Private dataset. Access requires authorization.
+File: proposals_dataset_v2_complete.jsonl (132 training examples)
+Historical final loss: 1.4795 | Training time: 4.9 min on A100
 """
 
 import os
@@ -34,7 +34,7 @@ OUTPUT_DIR  = "/workspace/qwen25-outputs"
 # Dataset
 dataset = load_dataset(
     "JupiterJil/cyberspace-proposals-dataset",
-    data_files="proposals_dataset_v2_augmented.jsonl",
+    data_files="proposals_dataset_v2_complete.jsonl",
     split="train"
 )
 print(f"Records: {len(dataset)}")

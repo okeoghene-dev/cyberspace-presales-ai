@@ -42,3 +42,7 @@ rag/writing_guides/*.docx
 
 # Training zip archives (too large)
 *.zip
+
+# Local portfolio review and personal application materials
+/Review/
+/Presales-CV-and-interview.pdf

@@ -1,15 +1,15 @@
-﻿"""
+"""
 Cyberspace Presales AI — Llama 3.2 3B Training Script (v2)
 RunPod A100-SXM4-80GB | PyTorch 2.4.0+cu121 | Unsloth 2024.11.9
 
-Template bleed fix applied:
-- ChatML chat format (system/user/assistant messages)
+Changes evaluated together in v2:
+- Structured chat messages rendered with Llama header markers
 - train_on_responses_only with Llama header markers
 - Category-specific system prompts as style switches
 - Natural language metadata in user messages
 
-Dataset: JupiterJil/cyberspace-proposals-dataset
-File: proposals_dataset_v2_augmented.jsonl (93 records)
+Private dataset. Access requires authorization.
+File: proposals_dataset_v2_complete.jsonl (132 training examples)
 """
 
 import os
@@ -29,12 +29,11 @@ login(token=HF_TOKEN)
 MODEL_NAME    = "unsloth/Llama-3.2-3B-Instruct"
 MAX_SEQ_LEN   = 4096
 OUTPUT_DIR    = "/workspace/llama32-outputs"
-HF_REPO       = "JupiterJil/cyberspace-llama32-3b-lora"
 
 # ── Dataset ───────────────────────────────────────────────────────────────────
 dataset = load_dataset(
     "JupiterJil/cyberspace-proposals-dataset",
-    data_files="proposals_dataset_v2_augmented.jsonl",
+    data_files="proposals_dataset_v2_complete.jsonl",
     split="train"
 )
 print(f"Records: {len(dataset)}")
@@ -109,7 +108,7 @@ trainer = SFTTrainer(
     ),
 )
 
-# CRITICAL: response-only loss masking — THE BLEED FIX
+# CRITICAL: response-only loss masking — part of the v2 changes
 trainer = train_on_responses_only(
     trainer,
     instruction_part="<|start_header_id|>user<|end_header_id|>\n\n",
